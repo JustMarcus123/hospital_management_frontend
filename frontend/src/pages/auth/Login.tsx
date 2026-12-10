@@ -13,6 +13,7 @@ import {
   Users,
   CalendarCheck,
 } from "lucide-react";
+import { LoginUser } from "@/components/services/authService";
 
 type LoginForm = {
   email: string;
@@ -29,15 +30,18 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting ] = useState(false)
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setError("");
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  async function handleSubmit (e: FormEvent<HTMLFormElement>){
     e.preventDefault();
     setError("");
+
+    setIsSubmitting(true)
 
     if (!form.email || !form.password) {
       setError("Please enter your email and password.");
@@ -47,7 +51,21 @@ export default function Login() {
     // Connect your login API here.
     // Example: await loginApi(form);
 
-    setSuccess(true);
+    try {
+      
+      const data = await LoginUser(form)
+      if(data){
+        setSuccess(true)
+      }
+
+    } catch (error) {
+       error instanceof Error ? error.message : "unknown error occur please try again";
+    }finally{
+      setIsSubmitting(false);
+    }
+
+
+    
   };
 
   const features = [

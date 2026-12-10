@@ -82,6 +82,8 @@ export default function Register() {
     }
 
    
+
+   
   };
 
   const features = [

@@ -18,6 +18,7 @@ const response = await fetch(`${API_VITE_URL}${endpoints}`,{
 });
 
 
+
 const responseText = await response.text();
 
 const data = responseText ? JSON.parse(responseText):null;
