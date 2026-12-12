@@ -1,5 +1,6 @@
 import { apiRequest } from "@/lib/API";
 import type { RegisterForm } from "@/pages/auth/Register";
+import type { UserRole } from "@/types/userTypes";
 
 // export interface RegisterInput{
 //     fullname: string;
@@ -16,29 +17,43 @@ interface LoginPayload{
   password: string;
 }
 
-interface LoginResponse{
-    id: string;
-    fullname: string;
-    email:string;
-    role: string;
-    organization: string
+ export interface AuthResponse{
+    user:{
+        id: string;
+        fullname: string;
+        email:string;
+        role: UserRole;
+        organization: string
+    }
 }
+
+// export interface AuthUser{
+//     user: LoginResponse
+// }
 
 
 export function RegisterUser(payload :RegisterForm){
 
-    return apiRequest("/auth/register",{
+    return apiRequest<AuthResponse>("/auth/register",{
         method: "POST",
         body: JSON.stringify(payload)
     })
 
 }
 
-export function LoginUser(payload: LoginPayload):Promise<LoginResponse>{
+export function LoginUser(payload: LoginPayload):Promise<AuthResponse>{
 
     return apiRequest("/auth/login",{
         method:"POST",
         body:JSON.stringify(payload)
     })
 
+}
+
+export function getMe(){
+    return apiRequest<AuthResponse>("/auth/me")
+}
+
+export function logoutUser(){
+    return apiRequest<{message:string}>("/auth/logout",{method:"POST"});
 }
