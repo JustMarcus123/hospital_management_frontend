@@ -1,6 +1,6 @@
 
 import { useState, type FormEvent, type ChangeEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Activity,
   ArrowRight,
@@ -14,6 +14,8 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import { LoginUser } from "@/components/services/authService";
+import { useAuth } from "@/context/AuthContext";
+
 
 type LoginForm = {
   email: string;
@@ -31,6 +33,13 @@ export default function Login() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting ] = useState(false)
+
+
+  const navigate = useNavigate()
+
+
+  const {setUser}= useAuth()
+
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -57,7 +66,13 @@ export default function Login() {
       if(data){
         setSuccess(true)
       }
+      setUser(data.user);
 
+      const userRole = data.user.role;
+
+      window.setTimeout(()=>{
+        if(userRole ==="Hospital administrator") navigate("/admin")
+      })
     } catch (error) {
        error instanceof Error ? error.message : "unknown error occur please try again";
     }finally{
@@ -325,7 +340,8 @@ export default function Login() {
                 type="submit"
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
-                Sign in
+                {isSubmitting? "please wait...":"Sign in"}
+                
                 <ArrowRight className="h-4 w-4" />
               </button>
 

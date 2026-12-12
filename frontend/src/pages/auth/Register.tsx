@@ -101,7 +101,7 @@ export default function Register() {
         <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" />
 
         {/* Brand */}
-        <Link to="/" className="relative z-10 flex items-center gap-3">
+        <Link to="/adminDashboard" className="relative z-10 flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10">
             <Activity className="h-7 w-7 text-cyan-300" />
           </div>
@@ -206,7 +206,7 @@ export default function Register() {
               </p>
 
               <Link
-                to="/login"
+                to="/"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
               >
                 Go to sign in <ArrowRight className="h-4 w-4" />
@@ -420,7 +420,7 @@ export default function Register() {
               <p className="pt-2 text-center text-sm text-slate-500">
                 Already have an account?{" "}
                 <Link
-                  to="/login"
+                  to="/"
                   className="font-semibold text-blue-600 hover:text-blue-800"
                 >
                   Sign in

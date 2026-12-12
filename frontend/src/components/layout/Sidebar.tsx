@@ -15,7 +15,7 @@ import {
 const nav = [
   {
     title: "OVERVIEW",
-    items: [{ to: "/", label: "Dashboard", icon: LayoutDashboard }],
+    items: [{ to: "/admin", label: "Dashboard", icon: LayoutDashboard }],
   },
   {
     title: "MANAGEMENT",
