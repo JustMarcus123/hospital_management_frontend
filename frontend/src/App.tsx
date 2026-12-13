@@ -13,6 +13,7 @@ import Attendance from "./pages/employee/Attendence"
 import LeaveRequests from "./pages/employee/LeaveRequest"
 import ShiftSchedules from "./pages/employee/ShiftSchedules"
 import Payroll from "./pages/employee/Payroll"
+import UserManagement from "./pages/Admin/UserManagement"
 
 
 function App() {
@@ -23,12 +24,13 @@ function App() {
     <Route element={<RequiredRole roles={["Hospital administrator"]}><AppLayout/></RequiredRole>}>
        <Route path="/admin" element={<AdminDashboard/>} />
        <Route path="/departments" element={<Departments/>}/>
+       <Route path="/userManage" element={<UserManagement/>}/>
     </Route>
    
       <Route path="/" element={<Login/>}/>
       <Route path="/register" element={<Register/>}/>
   
-  <Route element={<EmployeeManagementLayout/>}>
+  <Route element={<RequiredRole roles={["HR Manager"]}> <EmployeeManagementLayout/></RequiredRole>}>
   <Route path="/employeeDashboard" element={<EmployeeDashboard/>}/>
   <Route path="/employeesList" element={<EmployeeList/>}/>
   <Route path="/employeeAdd" element={<AddEmployee/>}/>
