@@ -24,6 +24,7 @@ const nav = [
       { to: "/appointments", label: "Appointments", icon: CalendarDays },
       { to: "/doctors", label: "Doctors", icon: Stethoscope },
       { to: "/departments", label: "Departments", icon: Building2 },
+      { to: "/userManage", label: "Add Users", icon: Users },
     ],
   },
   {

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { LoginUser } from "@/components/services/authService";
 import { useAuth } from "@/context/AuthContext";
+import { RoleHome } from "@/components/RoleHomes";
 
 
 type LoginForm = {
@@ -71,7 +72,8 @@ export default function Login() {
       const userRole = data.user.role;
 
       window.setTimeout(()=>{
-        if(userRole ==="Hospital administrator") navigate("/admin")
+       const destination = RoleHome(userRole);
+       navigate(destination,{replace: true});
       })
     } catch (error) {
        error instanceof Error ? error.message : "unknown error occur please try again";

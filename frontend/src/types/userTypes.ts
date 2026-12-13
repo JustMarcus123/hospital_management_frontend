@@ -1,4 +1,4 @@
 
 
 
-export type UserRole = "Hospital administrator" | "vendor" | "admin";
+export type UserRole = "Hospital administrator" | "HR Manager" | "Accountant" | "Pharmacist"| "Receptionist";
