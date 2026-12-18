@@ -6,14 +6,16 @@ import Register from "./pages/auth/Register"
 import Login from "./pages/auth/Login"
 import { RequiredRole } from "./components/RequiredRoles"
 import EmployeeManagementLayout from "./components/layout/employeeMangement/EmployeeManageLayout"
-import EmployeeDashboard from "./pages/employee/EmployeeDashboard"
-import EmployeeList from "./pages/employee/AllEmployee"
-import AddEmployee from "./pages/employee/addEmployee"
-import Attendance from "./pages/employee/Attendence"
-import LeaveRequests from "./pages/employee/LeaveRequest"
-import ShiftSchedules from "./pages/employee/ShiftSchedules"
-import Payroll from "./pages/employee/Payroll"
+import HrDashboard from "./pages/Hr/HrDashboard"
+import EmployeeList from "./pages/Hr/AllEmployee"
+import AddEmployee from "./pages/Hr/addEmployee"
+import Attendance from "./pages/Hr/Attendence"
+import LeaveRequests from "./pages/Hr/LeaveRequest"
+import ShiftSchedules from "./pages/Hr/ShiftSchedules"
+import Payroll from "./pages/Hr/Payroll"
 import UserManagement from "./pages/Admin/UserManagement"
+import EmployeeLayout from "./components/layout/employee/employeeLayout"
+import EmployeeDashboard from "./pages/Employee/employeeDashboard"
 
 
 function App() {
@@ -31,14 +33,17 @@ function App() {
       <Route path="/register" element={<Register/>}/>
   
   <Route element={<RequiredRole roles={["HR Manager"]}> <EmployeeManagementLayout/></RequiredRole>}>
-  <Route path="/employeeDashboard" element={<EmployeeDashboard/>}/>
-  <Route path="/employeesList" element={<EmployeeList/>}/>
-  <Route path="/employeeAdd" element={<AddEmployee/>}/>
-  <Route path="/employeeDepartments" element={<Departments/>}/>
-  <Route path="/employeesAttendance" element={<Attendance/>}/>
-  <Route path="/employeesLeaves" element={<LeaveRequests/>}/>
-  <Route path="/employeesShifts" element={<ShiftSchedules/>}/>
-  <Route path="/employeesPayroll" element={<Payroll/>}/>
+     <Route path="/hrDashboard" element={<HrDashboard/>}/>
+     <Route path="/employeesList" element={<EmployeeList/>}/>
+     <Route path="/employeeAdd" element={<AddEmployee/>}/>
+     <Route path="/employeeDepartments" element={<Departments/>}/>
+     <Route path="/employeesAttendance" element={<Attendance/>}/>
+     <Route path="/employeesLeaves" element={<LeaveRequests/>}/>
+     <Route path="/employeesShifts" element={<ShiftSchedules/>}/>
+     <Route path="/employeesPayroll" element={<Payroll/>}/>
+  </Route>
+  <Route element={<EmployeeLayout/>}>
+    <Route path="/employeeDashboard" element={<EmployeeDashboard/>}/>
   </Route>
 
    </Routes>

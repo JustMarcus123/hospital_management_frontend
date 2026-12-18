@@ -18,22 +18,23 @@ import {
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { EmployeeRegister } from "@/components/services/employeeAuthService";
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 
 const labelClass = "text-sm font-medium text-slate-700";
 
-type EmployeeForm = {
-  firstName: string;
-  lastName: string;
+export interface EmployeeForm {
+  fullName: string;
+  // lastName: string;
   gender: string;
   dateOfBirth: string;
   email: string;
   phone: string;
   address: string;
   city: string;
-  employeeId: string;
+  // employeeId: string;
   department: string;
   designation: string;
   employmentType: string;
@@ -47,15 +48,15 @@ type EmployeeForm = {
 };
 
 const initialForm: EmployeeForm = {
-  firstName: "",
-  lastName: "",
+  fullName: "",
+  // lastName: "",
   gender: "",
   dateOfBirth: "",
   email: "",
   phone: "",
   address: "",
   city: "",
-  employeeId: "",
+  // employeeId: "",
   department: "",
   designation: "",
   employmentType: "Full-time",
@@ -72,8 +73,7 @@ function SectionCard({
   icon: Icon,
   title,
   description,
-  children,
-}: {
+  children,}: {
   icon: typeof User;
   title: string;
   description: string;
@@ -176,16 +176,17 @@ export default function AddEmployee() {
   const [form, setForm] = useState<EmployeeForm>(initialForm);
   const [documents, setDocuments] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false)
 
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
+  // const handleChange = (
+  //   e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  // ) => {
+  //   const { name, value } = e.target;
+  //   setForm((previous) => ({
+  //     ...previous,
+  //     [name]: value,
+  //   }));
+  // };
 
   const handleFiles = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -197,7 +198,7 @@ export default function AddEmployee() {
     e.target.value = "";
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  async function handleSubmit (e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -205,8 +206,24 @@ export default function AddEmployee() {
     console.log("Employee details:", form);
     console.log("Documents:", documents);
 
-    setIsSubmitting(false);
-    alert("Employee form is ready. Connect your API to save this record.");
+   
+   
+
+    try {
+      const data = await EmployeeRegister(form)
+
+      if(data){
+        setSuccess(true)
+      }
+
+    } catch (error) {
+      
+    }finally{
+       setIsSubmitting(false);
+    }
+
+
+
   };
 
   const removeDocument = (index: number) => {
@@ -215,6 +232,13 @@ export default function AddEmployee() {
 
   return (
     <div className="space-y-6">
+      {
+        success &&(
+          <div style={{ padding: "12px", backgroundColor: "#d4edda", color: "#155724", borderRadius: "4px", marginBottom: "16px" }}>
+          Successfully Registered
+        </div>
+        )
+      }
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -273,25 +297,33 @@ export default function AddEmployee() {
         >
           <Field
             label="First Name"
-            name="firstName"
-            value={form.firstName}
-            onChange={handleChange}
+            name="fullName"
+            value={form.fullName}
+            onChange={((e)=> setForm({...form, fullName:e.target.value}))}
             placeholder="Enter first name"
             required
           />
-          <Field
+          {/* <Field
             label="Last Name"
             name="lastName"
             value={form.lastName}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, lastName: e.target.value
+              })
+            )}
             placeholder="Enter last name"
             required
-          />
+          /> */}
           <SelectField
             label="Gender"
             name="gender"
             value={form.gender}
-            onChange={handleChange}
+           onChange={((e)=>
+              setForm({
+                ...form, gender: e.target.value
+              })
+            )}
             options={["Male", "Female", "Other", "Prefer not to say"]}
             required
           />
@@ -299,7 +331,11 @@ export default function AddEmployee() {
             label="Date of Birth"
             name="dateOfBirth"
             value={form.dateOfBirth}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, dateOfBirth: e.target.value
+              })
+            )}
             type="date"
           />
         </SectionCard>
@@ -314,7 +350,11 @@ export default function AddEmployee() {
             label="Email Address"
             name="email"
             value={form.email}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, email: e.target.value
+              })
+            )}
             placeholder="employee@hospital.com"
             type="email"
             required
@@ -323,7 +363,11 @@ export default function AddEmployee() {
             label="Phone Number"
             name="phone"
             value={form.phone}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, phone: e.target.value
+              })
+            )}
             placeholder="+91 98765 43210"
             type="tel"
             required
@@ -334,7 +378,11 @@ export default function AddEmployee() {
               className={`${inputClass} min-h-24 resize-y`}
               name="address"
               value={form.address}
-              onChange={handleChange}
+             onChange={((e)=>
+              setForm({
+                ...form, address: e.target.value
+              })
+            )}
               placeholder="Enter complete residential address"
             />
           </label>
@@ -342,7 +390,11 @@ export default function AddEmployee() {
             label="City"
             name="city"
             value={form.city}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, city: e.target.value
+              })
+            )}
             placeholder="Enter city"
           />
         </SectionCard>
@@ -353,19 +405,27 @@ export default function AddEmployee() {
           title="Employment Details"
           description="Assign the employee to a department and define their role."
         >
-          <Field
+          {/* <Field
             label="Employee ID"
             name="employeeId"
             value={form.employeeId}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, lastName: e.target.value
+              })
+            )}
             placeholder="e.g. EMP-0250"
             required
-          />
+          /> */}
           <SelectField
             label="Department"
             name="department"
             value={form.department}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, department: e.target.value
+              })
+            )}
             options={[
               "Cardiology",
               "Neurology",
@@ -384,7 +444,11 @@ export default function AddEmployee() {
             label="Designation"
             name="designation"
             value={form.designation}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, designation: e.target.value
+              })
+            )}
             placeholder="e.g. Senior Nurse"
             required
           />
@@ -392,14 +456,22 @@ export default function AddEmployee() {
             label="Employment Type"
             name="employmentType"
             value={form.employmentType}
-            onChange={handleChange}
+           onChange={((e)=>
+              setForm({
+                ...form, employmentType: e.target.value
+              })
+            )}
             options={["Full-time", "Part-time", "Contract", "Temporary"]}
           />
           <Field
             label="Joining Date"
             name="joiningDate"
             value={form.joiningDate}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, joiningDate: e.target.value
+              })
+            )}
             type="date"
             required
           />
@@ -407,7 +479,11 @@ export default function AddEmployee() {
             label="Reporting Manager"
             name="reportingManager"
             value={form.reportingManager}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, reportingManager: e.target.value
+              })
+            )}
             options={[
               "Dr. Sarah Johnson",
               "Dr. Michael Chen",
@@ -419,7 +495,11 @@ export default function AddEmployee() {
             label="Monthly Salary (₹)"
             name="salary"
             value={form.salary}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, salary: e.target.value
+              })
+            )}
             placeholder="e.g. 45000"
             type="number"
           />
@@ -427,7 +507,11 @@ export default function AddEmployee() {
             label="Assigned Shift"
             name="workShift"
             value={form.workShift}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, workShift: e.target.value
+              })
+            )}
             options={[
               "Morning Shift",
               "Evening Shift",
@@ -447,21 +531,33 @@ export default function AddEmployee() {
             label="Contact Person Name"
             name="emergencyName"
             value={form.emergencyName}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, emergencyName: e.target.value
+              })
+            )}
             placeholder="Enter full name"
           />
           <Field
             label="Relationship"
             name="emergencyRelation"
             value={form.emergencyRelation}
-            onChange={handleChange}
+            onChange={((e)=>
+              setForm({
+                ...form, emergencyRelation: e.target.value
+              })
+            )}
             placeholder="e.g. Spouse, Parent"
           />
           <Field
             label="Emergency Phone"
             name="emergencyPhone"
             value={form.emergencyPhone}
-            onChange={handleChange}
+           onChange={((e)=>
+              setForm({
+                ...form, emergencyPhone: e.target.value
+              })
+            )}
             placeholder="+91 98765 43210"
             type="tel"
           />

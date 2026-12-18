@@ -4,7 +4,7 @@ export function RoleHome(role:UserRole){
 
     switch(role){
         case "Hospital administrator": return "/admin";
-        case "HR Manager": return "/employeeDashboard";
+        case "HR Manager": return "/hrDashboard";
 
         default:return"/"
     };
