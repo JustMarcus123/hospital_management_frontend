@@ -1,625 +1,539 @@
 
+
+import { useState } from "react";
 import {
-  Users,
-  UserCheck,
-  UserMinus,
-  UserPlus,
   CalendarDays,
-  Clock,
-  ArrowUpRight,
-  ArrowDownRight,
-  MoreHorizontal,
-  BriefcaseBusiness,
+  Clock3,
+  ClipboardList,
+  CheckCircle2,
+  Circle,
+  ArrowRight,
+  Bell,
   CalendarCheck,
-  CircleAlert,
-  Plus,
-  ChevronRight,
-  TrendingUp,
+  CalendarClock,
   Wallet,
+  UserRound,
+  FileText,
+  ChevronRight,
+  MapPin,
+  Coffee,
+  Check,
+  Plus,
+  Stethoscope,
+  AlertCircle,
+  Clock,
 } from "lucide-react";
 
-const stats = [
+const tasks = [
   {
-    title: "Total Employees",
-    value: "248",
-    change: "+12 this month",
-    trend: "up",
-    icon: Users,
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
+    id: 1,
+    title: "Complete patient observation rounds",
+    description: "Check vital signs for assigned patients in Ward B.",
+    assignedBy: "Head Nurse · Sarah Williams",
+    time: "Due at 11:00 AM",
+    priority: "High",
+    status: "Pending",
   },
   {
-    title: "Present Today",
-    value: "216",
-    change: "87.1% attendance",
-    trend: "up",
-    icon: UserCheck,
-    iconBg: "bg-emerald-50",
-    iconColor: "text-emerald-600",
+    id: 2,
+    title: "Update patient medical records",
+    description: "Update records for patients discharged today.",
+    assignedBy: "Ward Supervisor",
+    time: "Due at 01:00 PM",
+    priority: "Medium",
+    status: "In Progress",
   },
   {
-    title: "On Leave",
-    value: "18",
-    change: "6 pending requests",
-    trend: "down",
-    icon: UserMinus,
-    iconBg: "bg-amber-50",
-    iconColor: "text-amber-600",
+    id: 3,
+    title: "Prepare medication checklist",
+    description: "Review medication requirements for the evening shift.",
+    assignedBy: "Dr. James Wilson",
+    time: "Completed at 09:15 AM",
+    priority: "Low",
+    status: "Completed",
   },
-  {
-    title: "Open Positions",
-    value: "14",
-    change: "5 departments hiring",
-    trend: "up",
-    icon: BriefcaseBusiness,
-    iconBg: "bg-violet-50",
-    iconColor: "text-violet-600",
-  },
-];
-
-const departments = [
-  { name: "Medical", employees: 86, percentage: 35, color: "bg-blue-600" },
-  { name: "Nursing", employees: 72, percentage: 29, color: "bg-emerald-500" },
-  { name: "Administration", employees: 34, percentage: 14, color: "bg-violet-500" },
-  { name: "Laboratory", employees: 28, percentage: 11, color: "bg-amber-500" },
-  { name: "Pharmacy", employees: 18, percentage: 7, color: "bg-pink-500" },
-  { name: "Other", employees: 10, percentage: 4, color: "bg-slate-400" },
 ];
 
 const attendance = [
-  { day: "Mon", present: 91, absent: 9 },
-  { day: "Tue", present: 88, absent: 12 },
-  { day: "Wed", present: 94, absent: 6 },
-  { day: "Thu", present: 86, absent: 14 },
-  { day: "Fri", present: 92, absent: 8 },
-  { day: "Sat", present: 78, absent: 22 },
-  { day: "Sun", present: 65, absent: 35 },
+  { day: "Mon", date: "07", status: "present" },
+  { day: "Tue", date: "08", status: "present" },
+  { day: "Wed", date: "09", status: "present" },
+  { day: "Thu", date: "10", status: "absent" },
+  { day: "Fri", date: "11", status: "present" },
+  { day: "Sat", date: "12", status: "present" },
+  { day: "Sun", date: "13", status: "off" },
 ];
 
-const leaveRequests = [
+const upcomingEvents = [
   {
-    name: "Sarah Johnson",
-    role: "Staff Nurse",
-    department: "Nursing",
-    type: "Annual Leave",
-    dates: "12 – 14 Dec",
-    initials: "SJ",
-    color: "bg-pink-100 text-pink-700",
-  },
-  {
-    name: "David Wilson",
-    role: "Lab Technician",
-    department: "Laboratory",
-    type: "Sick Leave",
-    dates: "13 – 15 Dec",
-    initials: "DW",
-    color: "bg-blue-100 text-blue-700",
-  },
-  {
-    name: "Emily Brown",
-    role: "Receptionist",
-    department: "Administration",
-    type: "Personal Leave",
-    dates: "16 Dec",
-    initials: "EB",
-    color: "bg-violet-100 text-violet-700",
-  },
-];
-
-const recentEmployees = [
-  {
-    name: "Michael Anderson",
-    role: "Cardiologist",
-    department: "Medical",
-    date: "10 Dec 2026",
-    initials: "MA",
-    color: "bg-blue-100 text-blue-700",
-    status: "Active",
-  },
-  {
-    name: "Jessica Taylor",
-    role: "Registered Nurse",
-    department: "Nursing",
-    date: "09 Dec 2026",
-    initials: "JT",
-    color: "bg-pink-100 text-pink-700",
-    status: "Active",
-  },
-  {
-    name: "Robert Miller",
-    role: "Pharmacist",
-    department: "Pharmacy",
-    date: "08 Dec 2026",
-    initials: "RM",
-    color: "bg-amber-100 text-amber-700",
-    status: "Active",
-  },
-];
-
-const birthdays = [
-  {
-    name: "Olivia Martin",
-    role: "Senior Nurse",
-    date: "Today",
-    initials: "OM",
-  },
-  {
-    name: "James Thompson",
-    role: "Accountant",
+    title: "Morning Duty",
     date: "Tomorrow",
-    initials: "JT",
+    time: "07:00 AM - 03:00 PM",
+    location: "Emergency Department · Ward B",
+    color: "bg-blue-50 text-blue-600",
+    icon: Clock3,
+  },
+  {
+    title: "Department Meeting",
+    date: "Wednesday, 16 Dec",
+    time: "04:00 PM - 04:30 PM",
+    location: "Conference Room 2",
+    color: "bg-violet-50 text-violet-600",
+    icon: CalendarDays,
   },
 ];
+
+function StatCard({
+  label,
+  value,
+  description,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value: string;
+  description: string;
+  icon: React.ElementType;
+  color: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${color}`}>
+        <Icon size={21} />
+      </div>
+      <p className="text-sm font-medium text-slate-500">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-slate-900">{value}</h3>
+      <p className="mt-1 text-xs text-slate-400">{description}</p>
+    </div>
+  );
+}
+
+function PriorityBadge({ priority }: { priority: string }) {
+  const styles: Record<string, string> = {
+    High: "bg-rose-50 text-rose-700",
+    Medium: "bg-amber-50 text-amber-700",
+    Low: "bg-slate-100 text-slate-600",
+  };
+
+  return (
+    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${styles[priority]}`}>
+      {priority}
+    </span>
+  );
+}
 
 export default function EmployeeDashboard() {
+  const [myTasks, setMyTasks] = useState(tasks);
+
+  const completeTask = (id: number) => {
+    setMyTasks((prev) =>
+      prev.map((task) =>
+        task.id === id
+          ? { ...task, status: "Completed" }
+          : task
+      )
+    );
+  };
+
+  const completedTasks = myTasks.filter(
+    (task) => task.status === "Completed"
+  ).length;
+
   return (
-    <div className="space-y-7">
-
-      {/* PAGE INTRO */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="min-h-screen space-y-6 bg-[#f7f9fc]">
+      {/* Welcome section */}
+      <section className="flex flex-col justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 p-6 text-white shadow-lg shadow-blue-600/10 sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-            Workforce Overview
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Monitor your hospital workforce, attendance and employee activities.
+          <p className="text-sm font-medium text-blue-100">
+            MONDAY, 14 DECEMBER 2026
           </p>
-        </div>
+          <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
+            Good morning, Sarah 👋
+          </h1>
+          <p className="mt-2 max-w-lg text-sm text-blue-100">
+            Welcome to your employee portal. Here's what's happening with your
+            work today.
+          </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button className="flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50">
-            <CalendarDays size={16} />
-            December 2026
-          </button>
-
-          <button className="flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
-            <Plus size={17} />
-            Add Employee
-          </button>
-        </div>
-      </div>
-
-      {/* STATISTICS */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
-
-          return (
-            <div
-              key={stat.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="flex items-center justify-between">
-                <div className={`grid h-11 w-11 place-items-center rounded-xl ${stat.iconBg}`}>
-                  <Icon size={21} className={stat.iconColor} />
-                </div>
-
-                <button className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50">
-                  <MoreHorizontal size={19} />
-                </button>
-              </div>
-
-              <p className="mt-5 text-sm font-medium text-slate-500">
-                {stat.title}
-              </p>
-
-              <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
-                <h3 className="text-3xl font-bold tracking-tight text-slate-900">
-                  {stat.value}
-                </h3>
-
-                <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600">
-                  {stat.trend === "up" ? (
-                    <ArrowUpRight size={14} />
-                  ) : (
-                    <ArrowDownRight size={14} />
-                  )}
-                  {stat.change}
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* ATTENDANCE + DEPARTMENT DISTRIBUTION */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-
-        {/* ATTENDANCE CHART */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h3 className="font-bold text-slate-900">
-                Attendance Overview
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Weekly employee attendance statistics
-              </p>
-            </div>
-
-            <button className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
-              This week
-            </button>
-          </div>
-
-          <div className="mt-7 flex items-center gap-5">
-            <div>
-              <p className="text-xs text-slate-500">Average attendance</p>
-              <h3 className="mt-1 text-3xl font-bold text-slate-900">
-                87.7%
-              </h3>
-              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600">
-                <TrendingUp size={14} />
-                3.2% from last week
-              </p>
-            </div>
-
-            <div className="ml-auto flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
-                <span className="text-xs text-slate-500">Present</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                <span className="text-xs text-slate-500">Absent</span>
-              </div>
-            </div>
-          </div>
-
-          {/* BAR CHART */}
-          <div className="mt-8 flex h-48 items-end justify-between gap-3 border-b border-slate-100 pb-2">
-            {attendance.map((item) => (
-              <div
-                key={item.day}
-                className="flex h-full flex-1 flex-col items-center justify-end gap-3"
-              >
-                <div className="flex h-full w-full max-w-10 flex-col justify-end overflow-hidden rounded-t-lg bg-slate-100">
-                  <div
-                    className="w-full rounded-t-lg bg-blue-600 transition-all"
-                    style={{ height: `${item.present}%` }}
-                    title={`${item.present}% present`}
-                  />
-                </div>
-
-                <span className="text-xs font-medium text-slate-400">
-                  {item.day}
-                </span>
-              </div>
-            ))}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium">
+              <CheckCircle2 size={14} /> Active employee
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium">
+              <Stethoscope size={14} /> Staff Nurse
+            </span>
           </div>
         </div>
 
-        {/* DEPARTMENT DISTRIBUTION */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-slate-900">
-                Department Overview
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Employee distribution
-              </p>
-            </div>
-
-            <button className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50">
-              <MoreHorizontal size={19} />
-            </button>
-          </div>
-
-          <div className="mt-7 flex items-center gap-5">
-            <div className="grid h-28 w-28 shrink-0 place-items-center rounded-full"
-              style={{
-                background:
-                  "conic-gradient(#2563eb 0% 35%, #10b981 35% 64%, #8b5cf6 64% 78%, #f59e0b 78% 89%, #ec4899 89% 96%, #94a3b8 96% 100%)",
-              }}
-            >
-              <div className="grid h-[78px] w-[78px] place-items-center rounded-full bg-white">
-                <div className="text-center">
-                  <p className="text-xl font-bold text-slate-900">248</p>
-                  <p className="text-[9px] text-slate-400">Employees</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="min-w-0 flex-1 space-y-2.5">
-              {departments.slice(0, 4).map((department) => (
-                <div key={department.name} className="flex items-center gap-2">
-                  <span className={`h-2 w-2 shrink-0 rounded-full ${department.color}`} />
-                  <span className="min-w-0 flex-1 truncate text-xs text-slate-500">
-                    {department.name}
-                  </span>
-                  <span className="text-xs font-bold text-slate-800">
-                    {department.percentage}%
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 space-y-4">
-            {departments.map((department) => (
-              <div key={department.name}>
-                <div className="mb-2 flex justify-between text-xs">
-                  <span className="font-medium text-slate-600">
-                    {department.name}
-                  </span>
-                  <span className="text-slate-400">
-                    {department.employees} employees
-                  </span>
-                </div>
-
-                <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full ${department.color}`}
-                    style={{ width: `${department.percentage}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-2xl font-bold">
+          SJ
         </div>
-      </div>
+      </section>
 
-      {/* LEAVE REQUESTS + QUICK ACTIONS */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+      {/* Personal information */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Today's attendance"
+          value="Present"
+          description="Checked in at 08:45 AM"
+          icon={CalendarCheck}
+          color="bg-emerald-50 text-emerald-600"
+        />
+        <StatCard
+          label="Assigned tasks"
+          value={String(myTasks.length)}
+          description={`${completedTasks} completed · ${myTasks.length - completedTasks} remaining`}
+          icon={ClipboardList}
+          color="bg-blue-50 text-blue-600"
+        />
+        <StatCard
+          label="Available leaves"
+          value="12 Days"
+          description="Annual leave balance"
+          icon={CalendarDays}
+          color="bg-violet-50 text-violet-600"
+        />
+        <StatCard
+          label="Next duty"
+          value="Tomorrow"
+          description="07:00 AM - 03:00 PM"
+          icon={Clock3}
+          color="bg-amber-50 text-amber-600"
+        />
+      </section>
 
-        {/* LEAVE REQUESTS */}
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
+      {/* Main content */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        {/* Tasks */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-100 p-5">
             <div>
-              <h3 className="font-bold text-slate-900">
-                Pending Leave Requests
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Review employee leave applications
+              <h2 className="font-bold text-slate-900">My assigned tasks</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Tasks assigned by your department
               </p>
             </div>
-
-            <button className="text-xs font-semibold text-blue-600 hover:text-blue-700">
-              View all
+            <button className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">
+              View all <ArrowRight size={16} />
             </button>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {leaveRequests.map((request) => (
-              <div
-                key={request.name}
-                className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-xs font-bold ${request.color}`}>
-                    {request.initials}
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-semibold text-slate-800">
-                      {request.name}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      {request.role} · {request.department}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div>
-                    <p className="text-xs font-semibold text-slate-700">
-                      {request.type}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {request.dates}
-                    </p>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <button className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
-                      Review
-                    </button>
-                    <button className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                      Approve
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* QUICK ACTIONS */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h3 className="font-bold text-slate-900">Quick Actions</h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Common workforce operations
-          </p>
-
-          <div className="mt-6 space-y-3">
-            {[
-              {
-                label: "Register employee",
-                description: "Add a new staff member",
-                icon: UserPlus,
-                color: "bg-blue-50 text-blue-600",
-              },
-              {
-                label: "Mark attendance",
-                description: "Manage daily attendance",
-                icon: CalendarCheck,
-                color: "bg-emerald-50 text-emerald-600",
-              },
-              {
-                label: "Review leave requests",
-                description: "Approve or reject requests",
-                icon: CalendarDays,
-                color: "bg-amber-50 text-amber-600",
-              },
-              {
-                label: "Manage payroll",
-                description: "View employee salaries",
-                icon: Wallet,
-                color: "bg-violet-50 text-violet-600",
-              },
-            ].map((action) => {
-              const Icon = action.icon;
-
-              return (
-                <button
-                  key={action.label}
-                  className="flex w-full items-center gap-3 rounded-xl border border-slate-100 p-3 text-left transition hover:border-blue-100 hover:bg-blue-50/40"
-                >
-                  <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${action.color}`}>
-                    <Icon size={19} />
+            {myTasks.map((task) => (
+              <div key={task.id} className="p-5 transition hover:bg-slate-50/70">
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5">
+                    {task.status === "Completed" ? (
+                      <CheckCircle2 className="text-emerald-500" size={20} />
+                    ) : (
+                      <Circle className="text-slate-300" size={20} />
+                    )}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-slate-800">
-                      {action.label}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className={`text-sm font-semibold ${
+                        task.status === "Completed"
+                          ? "text-slate-400 line-through"
+                          : "text-slate-800"
+                      }`}>
+                        {task.title}
+                      </h3>
+                      <PriorityBadge priority={task.priority} />
+                    </div>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                      {task.description}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {action.description}
+
+                    <p className="mt-2 text-xs text-slate-400">
+                      {task.assignedBy}
                     </p>
-                  </div>
 
-                  <ChevronRight size={17} className="text-slate-400" />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* RECENT EMPLOYEES + BIRTHDAYS */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-
-        {/* RECENT EMPLOYEES */}
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-100 p-5">
-            <div>
-              <h3 className="font-bold text-slate-900">
-                Recently Added Employees
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Latest staff registrations
-              </p>
-            </div>
-
-            <button className="text-xs font-semibold text-blue-600 hover:text-blue-700">
-              View employees
-            </button>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left">
-              <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70">
-                  <th className="px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Employee
-                  </th>
-                  <th className="px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Department
-                  </th>
-                  <th className="px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Joined Date
-                  </th>
-                  <th className="px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-slate-100">
-                {recentEmployees.map((employee) => (
-                  <tr key={employee.name} className="transition hover:bg-slate-50/70">
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className={`grid h-9 w-9 place-items-center rounded-full text-xs font-bold ${employee.color}`}>
-                          {employee.initials}
-                        </div>
-
-                        <div>
-                          <p className="text-sm font-semibold text-slate-800">
-                            {employee.name}
-                          </p>
-                          <p className="mt-0.5 text-xs text-slate-400">
-                            {employee.role}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
-
-                    <td className="px-5 py-4 text-sm text-slate-500">
-                      {employee.department}
-                    </td>
-
-                    <td className="px-5 py-4 text-sm text-slate-500">
-                      {employee.date}
-                    </td>
-
-                    <td className="px-5 py-4">
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                        {employee.status}
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                        <Clock size={14} />
+                        {task.time}
                       </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
 
-        {/* BIRTHDAYS */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-slate-900">
-                Upcoming Birthdays
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Celebrate your team
-              </p>
-            </div>
-
-            <span className="text-xl">🎂</span>
-          </div>
-
-          <div className="mt-6 space-y-5">
-            {birthdays.map((person) => (
-              <div key={person.name} className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-pink-50 text-xs font-bold text-pink-700">
-                  {person.initials}
+                      {task.status !== "Completed" ? (
+                        <button
+                          onClick={() => completeTask(task.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                        >
+                          <Check size={14} />
+                          Mark completed
+                        </button>
+                      ) : (
+                        <span className="text-xs font-semibold text-emerald-600">
+                          Completed
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-slate-800">
-                    {person.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {person.role}
-                  </p>
-                </div>
-
-                <span className="rounded-lg bg-pink-50 px-2.5 py-1 text-[10px] font-semibold text-pink-600">
-                  {person.date}
-                </span>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 rounded-xl bg-blue-50 p-4">
-            <div className="flex items-center gap-2 text-blue-700">
-              <CircleAlert size={16} />
-              <p className="text-xs font-bold">HR Reminder</p>
-            </div>
-            <p className="mt-2 text-xs leading-5 text-blue-700/80">
-              Review pending leave requests and finalize next week's shift schedules.
+          <div className="border-t border-slate-100 p-4">
+            <button className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+              View all assigned tasks <ChevronRight size={16} />
+            </button>
+          </div>
+        </section>
+
+        {/* Schedule */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div>
+            <h2 className="font-bold text-slate-900">Upcoming schedule</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Your upcoming activities
             </p>
           </div>
-        </div>
+
+          <div className="mt-5 space-y-4">
+            {upcomingEvents.map((event) => {
+              const Icon = event.icon;
+
+              return (
+                <div
+                  key={event.title}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className={`rounded-xl p-2.5 ${event.color}`}>
+                      <Icon size={19} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-slate-800">
+                        {event.title}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-blue-600">
+                        {event.date}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-2 text-xs text-slate-500">
+                    <p className="flex items-center gap-2">
+                      <Clock3 size={14} /> {event.time}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <MapPin size={14} /> {event.location}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <button className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-50 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+            View full schedule <ArrowRight size={15} />
+          </button>
+        </section>
       </div>
 
-      {/* FOOTER */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-400">
-        <p>CarePoint Hospital Management System</p>
-        <p>Employee Management Workspace</p>
+      {/* Attendance and leave */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Attendance calendar */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-slate-900">My attendance</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Your weekly attendance record
+              </p>
+            </div>
+            <CalendarDays size={20} className="text-slate-400" />
+          </div>
+
+          <div className="mt-6 grid grid-cols-7 gap-2">
+            {attendance.map((day) => (
+              <div key={day.date} className="text-center">
+                <p className="mb-2 text-xs text-slate-400">{day.day}</p>
+                <div className={`mx-auto flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold ${
+                  day.status === "present"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : day.status === "absent"
+                    ? "bg-rose-50 text-rose-700"
+                    : "bg-slate-100 text-slate-500"
+                }`}>
+                  {day.date}
+                </div>
+                <div className={`mx-auto mt-2 h-1.5 w-1.5 rounded-full ${
+                  day.status === "present"
+                    ? "bg-emerald-500"
+                    : day.status === "absent"
+                    ? "bg-rose-500"
+                    : "bg-slate-300"
+                }`} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-3 gap-2 border-t border-slate-100 pt-5">
+            <div>
+              <p className="text-xl font-bold text-emerald-600">22</p>
+              <p className="text-xs text-slate-500">Present</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold text-rose-600">02</p>
+              <p className="text-xs text-slate-500">Absent</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold text-slate-600">02</p>
+              <p className="text-xs text-slate-500">Weekly off</p>
+            </div>
+          </div>
+
+          <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+            View attendance history <ArrowRight size={15} />
+          </button>
+        </section>
+
+        {/* Leave overview */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-slate-900">My leave balance</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Your leave entitlement overview
+              </p>
+            </div>
+            <CalendarClock size={20} className="text-slate-400" />
+          </div>
+
+          <div className="mt-5 rounded-xl bg-blue-50 p-5">
+            <p className="text-sm font-medium text-blue-700">
+              Available annual leave
+            </p>
+            <div className="mt-1 flex items-end gap-2">
+              <h3 className="text-4xl font-bold text-blue-900">12</h3>
+              <span className="mb-1 text-sm text-blue-700">days remaining</span>
+            </div>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-blue-100">
+              <div className="h-full w-2/3 rounded-full bg-blue-600" />
+            </div>
+            <p className="mt-2 text-xs text-blue-700">
+              8 of 20 annual leave days used
+            </p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-slate-200 p-4">
+              <p className="text-xs text-slate-500">Sick leave</p>
+              <p className="mt-1 text-xl font-bold text-slate-900">6 days</p>
+              <p className="mt-1 text-xs text-slate-400">Remaining</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <p className="text-xs text-slate-500">Pending requests</p>
+              <p className="mt-1 text-xl font-bold text-amber-600">1</p>
+              <p className="mt-1 text-xs text-slate-400">Awaiting approval</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => window.location.assign("/employee/leaves")}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            <Plus size={16} /> Apply for leave
+          </button>
+        </section>
+      </div>
+
+      {/* Bottom section */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Employee information */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-slate-900">My employment details</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Your current employment information
+              </p>
+            </div>
+            <UserRound size={20} className="text-slate-400" />
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-3">
+            {[
+              ["Employee ID", "EMP-1002"],
+              ["Designation", "Staff Nurse"],
+              ["Department", "Emergency"],
+              ["Reporting to", "Sarah Williams"],
+              ["Joining date", "12 March 2024"],
+              ["Employment type", "Full-time"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <p className="text-xs text-slate-400">{label}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-800">
+                  {value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <button
+            onClick={() => window.location.assign("/employee/profile")}
+            className="mt-6 flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+          >
+            View my profile <ArrowRight size={16} />
+          </button>
+        </section>
+
+        {/* Payroll */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="font-bold text-slate-900">Latest payslip</h2>
+            <Wallet size={20} className="text-slate-400" />
+          </div>
+
+          <p className="mt-5 text-sm text-slate-500">November 2026</p>
+          <h3 className="mt-1 text-3xl font-bold text-slate-900">
+            ₹32,500
+          </h3>
+          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+            <CheckCircle2 size={13} /> Paid
+          </span>
+
+          <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-500">Basic salary</span>
+              <span className="font-medium text-slate-800">₹25,000</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-500">Allowances</span>
+              <span className="font-medium text-slate-800">₹8,500</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-500">Deductions</span>
+              <span className="font-medium text-slate-800">₹1,000</span>
+            </div>
+          </div>
+
+          <button
+            onClick={() => window.location.assign("/employee/payroll")}
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+          >
+            View payslips <ArrowRight size={15} />
+          </button>
+        </section>
+      </div>
+
+      {/* Notice */}
+      <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50 p-4">
+        <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+        <div>
+          <p className="text-sm font-semibold text-amber-900">
+            Employee portal information
+          </p>
+          <p className="mt-1 text-xs leading-5 text-amber-800">
+            This is demonstration data. Connect your employee-specific APIs
+            so users only see their own tasks, attendance, leave balances,
+            schedules and payroll information.
+          </p>
+        </div>
       </div>
     </div>
   );

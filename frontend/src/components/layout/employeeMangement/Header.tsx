@@ -22,7 +22,7 @@ export default function EmployeeHeader() {
     "/employees/payroll": "Payroll Management",
   };
 
-  const title = pageTitles[location.pathname] || "Employee Management";
+  const title = pageTitles[location.pathname] || "Hr Dashboard";
 
   return (
     <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">

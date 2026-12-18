@@ -69,7 +69,7 @@ export default function Login() {
       }
       setUser(data.user);
 
-      const userRole = data.user.role;
+      const userRole = data.user?.role;
 
       window.setTimeout(()=>{
        const destination = RoleHome(userRole);

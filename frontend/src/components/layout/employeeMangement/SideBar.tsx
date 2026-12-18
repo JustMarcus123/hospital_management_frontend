@@ -20,7 +20,7 @@ const nav = [
     title: "OVERVIEW",
     items: [
       {
-        to: "/employeeDashboard",
+        to: "/hrDashboard",
         label: "Dashboard",
         icon: LayoutDashboard,
       },
